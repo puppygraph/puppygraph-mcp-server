@@ -38,7 +38,7 @@ export async function fetchSchemaFromEndpoint(config: SchemaConfig): Promise<Sch
   console.error(`Fetching schema from endpoint: ${urlForLog(config.url)}`);
   
   try {
-    const credentials = btoa(`${config.username}:${config.password}`);
+    const credentials = Buffer.from(`${config.username}:${config.password}`, 'utf8').toString('base64');
     
     const response = await fetch(config.url, {
       headers: {
